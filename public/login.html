@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Login | Team Joshua</title>
+    <meta name="theme-color" content="#08705d">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icons/6082487373150228230.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/styles.css?v=20260609-home-v19">
+  </head>
+  <body>
+    <main class="login-shell">
+      <section class="login-panel">
+        <p class="eyebrow">Protected backend</p>
+        <h1>Admin Login</h1>
+        <p class="hero-copy">Sign in to manage records, links, logos, and support details.</p>
+
+        <form class="login-form" id="loginForm">
+          <label>
+            Username
+            <input class="form-control form-control-lg" id="usernameInput" autocomplete="username" required>
+          </label>
+
+          <label>
+            Password
+            <input class="form-control form-control-lg" id="passwordInput" type="password" autocomplete="current-password" required>
+          </label>
+
+          <button class="primary-action btn btn-success wide" type="submit">Unlock Backend</button>
+          <p class="status" id="loginStatus" role="status"></p>
+        </form>
+
+        <div class="reset-panel">
+          <button class="ghost-action btn btn-light wide" id="showResetButton" type="button">Forgot Username / Password?</button>
+
+          <form class="login-form hidden" id="resetForm">
+            <label>
+              Bound Gmail
+              <input class="form-control form-control-lg" id="resetEmailInput" type="email" autocomplete="email" placeholder="yourname@gmail.com">
+            </label>
+
+            <button class="ghost-action btn btn-light wide" id="sendCodeButton" type="button">Send Verification Code</button>
+
+            <label>
+              Verification Code
+              <input class="form-control form-control-lg" id="resetCodeInput" inputmode="numeric" maxlength="12" placeholder="6-digit code">
+            </label>
+
+            <label>
+              New Username
+              <input class="form-control form-control-lg" id="resetUsernameInput" autocomplete="username" placeholder="New admin username">
+            </label>
+
+            <label>
+              New Password
+              <input class="form-control form-control-lg" id="resetPasswordInput" type="password" autocomplete="new-password" placeholder="New admin password">
+            </label>
+
+            <button class="primary-action btn btn-success wide" type="submit">Reset Login</button>
+            <p class="status" id="resetStatus" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="/login.js" type="module"></script>
+  </body>
+</html>

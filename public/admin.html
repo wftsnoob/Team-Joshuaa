@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Directory Admin | Team Joshua</title>
+    <meta name="theme-color" content="#08705d">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icons/6082487373150228230.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/styles.css?v=20260610-card-layout-v5">
+  </head>
+  <body class="admin-page" data-panel="admin" data-theme="night">
+    <main class="app-shell">
+      <section class="hero admin-hero" id="adminTop">
+        <div>
+          <p class="eyebrow">Backend panel</p>
+          <h1>Admin</h1>
+          <p class="hero-copy">Add, edit, delete, and manage logos, links, rates, support details, and visibility status.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="ghost-action btn btn-light admin-menu-toggle" id="adminMenuToggle" type="button" aria-expanded="false" aria-label="Open menu">☰ Menu</button>
+          <div class="hero-action-list">
+            <a class="ghost-action btn btn-light" href="/">Frontend Panel</a>
+            <button class="ghost-action btn btn-light theme-toggle admin-theme-toggle" id="themeToggle" type="button" aria-pressed="false">Night Mode</button>
+            <button class="ghost-action btn btn-light" id="logoutButton" type="button">Logout</button>
+            <button class="primary-action btn btn-success" id="newCasinoButton" type="button">Add Listing</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="admin-nav" aria-label="Backend sections">
+        <button class="admin-tab active" type="button" data-admin-view="dashboard">Dashboard</button>
+        <button class="admin-tab" type="button" data-admin-view="casinos">Listings</button>
+        <button class="admin-tab" type="button" data-admin-view="frontend">Frontend</button>
+        <button class="admin-tab" type="button" data-admin-view="security">Security</button>
+      </nav>
+
+      <section class="admin-view" data-admin-section="dashboard" aria-label="Dashboard overview">
+        <div class="admin-view-heading">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h2>Backend Dashboard</h2>
+            <p class="section-subtitle">Quick health check for your client directory.</p>
+          </div>
+          <button class="primary-action btn btn-success" type="button" data-open-admin-view="casinos">Manage Listings</button>
+        </div>
+
+        <section class="admin-stats" aria-label="Directory dashboard statistics">
+          <article class="admin-stat-card">
+            <span>Total Listings</span>
+            <strong id="totalCasinoStat">0</strong>
+          </article>
+          <article class="admin-stat-card">
+            <span>Daily</span>
+            <strong id="dailyCasinoStat">0</strong>
+          </article>
+          <article class="admin-stat-card">
+            <span>Maintenance / Hidden</span>
+            <strong id="inactiveCasinoStat">0</strong>
+          </article>
+        </section>
+      </section>
+
+      <section class="admin-view view-hidden" data-admin-section="casinos" id="casinoManager" aria-label="Listing manager">
+        <div class="admin-view-heading">
+          <div>
+            <p class="eyebrow">Directory Records</p>
+            <h2>Add, Edit, and Manage</h2>
+            <p class="section-subtitle">Maintain logos, links, rates, support details, and visibility status.</p>
+          </div>
+        </div>
+
+        <section class="toolbar" id="adminSearch" aria-label="Listing search and summary">
+          <label class="searchbox">
+            <span>Search</span>
+            <input class="form-control form-control-lg" id="searchInput" type="search" placeholder="Search site, link, or support">
+          </label>
+          <div class="summary">
+            <strong id="casinoCount">0</strong>
+            <span>saved listings</span>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <form class="editor" id="casinoForm">
+          <div class="section-heading">
+            <h2 id="formTitle">Add Listing</h2>
+            <button class="ghost-action btn btn-light hidden" id="cancelEditButton" type="button">Cancel Edit</button>
+          </div>
+
+          <input type="hidden" id="casinoId">
+
+          <label>
+            Casino Name
+            <input class="form-control" id="nameInput" required maxlength="160" placeholder="Example Site">
+          </label>
+
+          <label>
+            Salary Type
+            <select class="form-select" id="salaryTypeInput">
+              <option value="daily">Daily Listing</option>
+            </select>
+          </label>
+
+          <label>
+            Management
+            <input class="form-control" id="categoryInput" maxlength="120" placeholder="e.g. Alpha Group, Beta Mgmt, VIP" />
+          </label>
+
+          <label>
+            Casino Status
+            <select class="form-select" id="statusInput">
+              <option value="active">Active - show on frontend</option>
+              <option value="maintenance">Maintenance - show with warning</option>
+              <option value="hidden">Hidden - backend only</option>
+            </select>
+          </label>
+
+          <label>
+            Logo
+            <input class="form-control" id="logoInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml">
+          </label>
+
+          <div class="logo-preview" id="logoPreview">
+            <span>No logo selected</span>
+          </div>
+
+          <label>
+            Agent Link
+            <input class="form-control" id="playerLinkInput" type="url" placeholder="https://primary.example.com">
+          </label>
+
+          <label>
+            Player Link
+            <input class="form-control" id="agentLinkInput" type="url" placeholder="https://partner.example.com">
+          </label>
+
+          <label>
+            Rate
+            <textarea class="form-control" id="rateInput" rows="3" maxlength="300" placeholder="Example:&#10;5% commission&#10;7% commission"></textarea>
+          </label>
+
+          <label>
+            Description
+            <textarea class="form-control" id="descriptionInput" rows="3" placeholder="Short listing description"></textarea>
+          </label>
+
+          <label>
+            Customer Service
+            <textarea class="form-control" id="customerServiceInput" rows="4" placeholder="Telegram, WhatsApp, Viber, phone, email, or notes"></textarea>
+          </label>
+
+          <label>
+            CSR 1 NAME
+            <input class="form-control" id="customerServiceButton1LabelInput" maxlength="80" placeholder="input name here">
+          </label>
+
+          <label>
+            CSR 1 LINK
+            <input class="form-control" id="customerServiceButton1LinkInput" placeholder="https://t.me/support_username">
+          </label>
+
+          <label>
+            CSR 2 NAME
+            <input class="form-control" id="customerServiceButton2LabelInput" maxlength="80" placeholder="input name here">
+          </label>
+
+          <label>
+            CSR 2 LINK
+            <input class="form-control" id="customerServiceButton2LinkInput" placeholder="https://m.me/support_username">
+          </label>
+
+          <label>
+            Notes
+            <textarea class="form-control" id="notesInput" rows="3" placeholder="Optional internal notes"></textarea>
+          </label>
+
+          <button class="primary-action btn btn-success wide" type="submit">Save Listing</button>
+          <p class="status" id="formStatus" role="status"></p>
+          </form>
+
+          <section class="directory" id="casinoDirectory" aria-label="Saved listings">
+            <div class="section-heading">
+              <h2>Manage Casinos</h2>
+              <button class="ghost-action btn btn-light" id="clearSearchButton" type="button">Clear Search</button>
+            </div>
+            <div class="casino-list" id="casinoList"></div>
+            <div class="empty-state" id="emptyState">
+              <h3>No Casino yet</h3>
+              <p>Add your first casino to start building your quick-access directory.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="admin-view frontend-manager view-hidden" data-admin-section="frontend" id="frontendManager" aria-label="Frontend settings manager">
+        <form class="settings-editor" id="frontendSettingsForm">
+          <div class="section-heading">
+            <h2>Frontend Settings</h2>
+            <button class="primary-action btn btn-success" type="submit">Save Frontend</button>
+          </div>
+
+          <div class="settings-grid">
+            <label>
+              Profile Logo Picture
+              <input class="form-control" id="agentLogoInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml">
+            </label>
+
+            <div class="logo-preview settings-logo-preview" id="agentLogoPreview">
+              <span>No profile logo selected</span>
+            </div>
+
+            <label>
+              Profile Name
+              <input class="form-control" id="agentNameInput" maxlength="160" placeholder="Your Client Brand">
+            </label>
+
+            <label class="settings-wide">
+              Profile Description
+              <textarea class="form-control" id="agentDescriptionInput" rows="3" placeholder="Short description for the frontend"></textarea>
+            </label>
+
+            <label>
+              Messenger Link
+              <input class="form-control" id="messengerLinkInput" type="url" placeholder="https://m.me/username">
+            </label>
+
+            <label>
+              Telegram Link
+              <input class="form-control" id="telegramLinkInput" type="url" placeholder="https://t.me/username">
+            </label>
+
+          </div>
+
+          <div class="settings-list-header">
+            <h3>Sliding Notices</h3>
+            <button class="ghost-action btn btn-light" id="addNoticeButton" type="button">Add Notice</button>
+          </div>
+          <div class="settings-list" id="noticeEditorList"></div>
+
+          <div class="settings-list-header">
+            <h3>Upcoming Slider</h3>
+            <button class="ghost-action btn btn-light" id="addUpcomingButton" type="button">Add Upcoming</button>
+          </div>
+          <div class="settings-list" id="upcomingEditorList"></div>
+
+          <p class="status" id="settingsStatus" role="status"></p>
+        </form>
+      </section>
+
+      <section class="admin-view account-manager view-hidden" data-admin-section="security" id="accountManager" aria-label="Admin account security">
+        <form class="settings-editor account-editor" id="accountSettingsForm">
+          <div class="section-heading">
+            <div>
+              <h2>Account Security</h2>
+              <p class="section-subtitle">Change backend login, bind email, and enable Brevo verification-code reset.</p>
+            </div>
+            <button class="primary-action btn btn-success" type="submit">Save Account</button>
+          </div>
+
+          <div class="settings-grid">
+            <label>
+              Admin Username
+              <input class="form-control" id="accountUsernameInput" maxlength="80" autocomplete="username" placeholder="admin">
+            </label>
+
+            <label>
+              Bound Email
+              <input class="form-control" id="recoveryEmailInput" type="email" autocomplete="email" placeholder="yourname@example.com">
+            </label>
+
+            <label>
+              Brevo API Key
+              <input class="form-control" id="smtpAppPasswordInput" type="password" autocomplete="new-password" placeholder="Use Render BREVO_API_KEY when deployed">
+            </label>
+
+            <label>
+              New Password
+              <input class="form-control" id="accountNewPasswordInput" type="password" autocomplete="new-password" placeholder="Leave blank to keep current password">
+            </label>
+
+            <label>
+              Current Password
+              <input class="form-control" id="accountCurrentPasswordInput" type="password" autocomplete="current-password" required placeholder="Required to save account changes">
+            </label>
+
+            <div class="account-status-card">
+              <span>Recovery Status</span>
+              <strong id="recoveryStatusText">Checking...</strong>
+            </div>
+          </div>
+
+          <p class="account-help">For Render, add BREVO_API_KEY in Environment Variables. Optional: set BREVO_SENDER_EMAIL to a sender verified in Brevo.</p>
+          <p class="status" id="accountStatus" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <template id="casinoCardTemplate">
+      <article class="casino-card card border-0">
+        <div class="card-top">
+          <div class="card-top-main">
+            <div class="card-top-row">
+              <div class="casino-logo"></div>
+              <h3></h3>
+            </div>
+            <div class="card-top-info">
+              <div class="card-top-meta">
+                <p class="casino-category"></p>
+                <div class="casino-badges"></div>
+              </div>
+              <p class="updated"></p>
+            </div>
+          </div>
+        </div>
+        <div class="casino-quick-actions">
+          <div class="link-stack">
+            <a class="player-link" target="_blank" rel="noreferrer">Player</a>
+            <a class="agent-link" target="_blank" rel="noreferrer">Agent</a>
+          </div>
+        </div>
+        <div class="casino-info-grid">
+          <div class="salary-details">
+            <div class="rate-line"></div>
+            <p class="description-line"></p>
+          </div>
+          <div class="service-block">
+            <span>Support</span>
+            <p></p>
+            <div class="service-actions"></div>
+          </div>
+        </div>
+        <div class="notes-block hidden">
+          <span>Notes</span>
+          <p></p>
+        </div>
+        <div class="card-actions admin-only">
+          <button class="ghost-action btn btn-light duplicate-button" type="button">Duplicate</button>
+          <button class="ghost-action btn btn-light edit-button" type="button">Edit</button>
+          <button class="danger-action btn btn-outline-danger delete-button" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <div class="modal fade" id="deleteCasinoModal" tabindex="-1" aria-labelledby="deleteCasinoModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content casino-modal">
+          <div class="modal-header">
+            <div>
+              <p class="eyebrow">Delete listing</p>
+              <h2 class="modal-title" id="deleteCasinoModalTitle">Confirm Delete</h2>
+            </div>
+            <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>Are you sure you want to delete <strong id="deleteCasinoName">this listing</strong>?</p>
+            <p class="modal-warning">This action cannot be undone.</p>
+          </div>
+          <div class="modal-footer">
+            <button class="ghost-action btn btn-light" type="button" data-bs-dismiss="modal">Cancel</button>
+            <button class="danger-action btn btn-outline-danger" id="confirmDeleteCasinoButton" type="button">Delete Listing</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="/app.js?v=20260610-card-layout-v1" type="module"></script>
+  </body>
+</html>

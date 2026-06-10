@@ -1,0 +1,17 @@
+{
+  "name": "client-access-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node ./server.mjs",
+    "build": "echo \"No build step required\"",
+    "set-admin-password": "node ./reset-admin-password.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^6.16.0"
+  }
+}

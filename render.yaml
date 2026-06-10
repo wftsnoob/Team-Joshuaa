@@ -1,0 +1,7 @@
+services:
+  - type: web
+    env: node
+    name: client-access-hub
+    plan: free
+    buildCommand: yarn install
+    startCommand: node ./server.mjs
